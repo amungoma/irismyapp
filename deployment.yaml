@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: irismyapp-deployment
+  labels:
+    app: irismyapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: irismyapp
+  template:
+    metadata:
+      labels:
+        app: irismyapp
+    spec:
+      containers:
+      - name: irismyapp-container
+        image: iris:v1
+        imagePullPolicy: IfNotPresent # Prevents pulling from Docker Hub if the image exists locally
+        ports:
+        - containerPort: 5000
